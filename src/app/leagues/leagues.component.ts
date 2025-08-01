@@ -4,11 +4,16 @@ import { SoccerApiService } from '../core/service/soccer-api.service';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { LoaderComponent } from '../shared/loader/loader.component';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-leagues',
   standalone: true,
-  imports: [RouterLink, LoaderComponent],
+  imports: [
+    RouterLink, 
+    LoaderComponent,
+    MatPaginatorModule
+  ],
   providers: [SoccerApiService],
   templateUrl: './leagues.component.html',
   styleUrl: './leagues.component.scss'

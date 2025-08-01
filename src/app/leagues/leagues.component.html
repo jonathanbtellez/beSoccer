@@ -1,17 +1,24 @@
 <div class="right-side">
   <div class="pill-group">
-    @for (item of countries; track item.name) {
-    <button
-      (click)="getLeagueByCountry(item.name)"
-      class="pill-country"
-      rel="noopener"
-    >
-      @if (item.name != "World") {
-      <img [src]="item.flag" width="20px" />
-      }@else {
-      <span>{{ item.name }}</span>
+    @if (!countries.length) {
+      <button class="pill-country" rel="noopener">
+        <span>No se encontraron equipos</span>
+      </button>
+      <mat-paginator></mat-paginator>
+    } @else {
+      @for (item of countries; track item.name) {
+      <button
+        (click)="getLeagueByCountry(item.name)"
+        class="pill-country"
+        rel="noopener"
+      >
+        @if (item.name != "World") {
+        <img [src]="item.flag" width="20px" />
+        }@else {
+        <span>{{ item.name }}</span>
+        }
+      </button>
       }
-    </button>
     }
   </div>
   @if (!isLoading) {
@@ -24,7 +31,7 @@
     }
   </div>
   }@else {
-   <app-loader></app-loader>
+  <app-loader></app-loader>
   }
   <div class="social-links">
     <a
